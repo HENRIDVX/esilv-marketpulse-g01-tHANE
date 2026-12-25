@@ -1,0 +1,32 @@
+name: CI
+
+#run on every push on main and on every pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  #job 1 : code quality with ruff, no secret needed
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .
+
+  #job 2 : tests on local data only, no call to yahoo
+  tests:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q
