@@ -18,7 +18,7 @@ docs/PROJECT_SCOPE.md     cahier des charges initial
 src/data/yahoo.py         récupération Yahoo Finance et normalisation
 src/analytics/compare.py  alignement des dates, filtrage par période, rendements, base 100 et écarts
 src/app/dashboard.py      application Dash (courbes, KPI et interactions)
-tests/                    tests pytest sur données locales (test_compare.py, test_yahoo.py)
+tests/                    tests pytest sur données locales (test_compare.py, test_yahoo.py, test_dashboard.py)
 scripts/run.sh            script bash de lancement du dashboard
 scripts/test.sh           script bash de lancement des tests locaux
 .github/workflows/ci.yml  workflow CI GitHub Actions (ruff et pytest)
@@ -54,10 +54,10 @@ Pour lancer les tests locaux (sans appel à Yahoo Finance) : `bash scripts/test.
 
 L'interface est implémentée dans `src/app/dashboard.py` avec Dash et Plotly :
 
-- **Identification des actifs et source** : affiche le titre (`MarketPulse : LVMH et TotalEnergies face au CAC 40`), les trois instruments suivis (`CAC 40 (^FCHI)`, `LVMH (MC.PA)`, `TotalEnergies (TTE.PA)`) et la source (`Yahoo Finance, données journalières, clôture non ajustée`).
+- **Identification des actifs et source** : affiche le titre (`MarketPulse - LVMH et TotalEnergies vs CAC 40`), les trois instruments suivis (`LVMH (MC.PA)`, `TotalEnergies (TTE.PA)`, `CAC 40 (^FCHI, indice) — Euronext Paris, EUR`) et la source (`Yahoo Finance, données journalières, clôture non ajustée`).
 - **Sélecteur de période** : boutons radio `1M`, `3M`, `6M`, `1A` (`1A` par défaut). Chaque changement recalcule dynamiquement la base 100, les KPI et le bandeau d'information à partir du premier jour de la période choisie.
-- **KPI affichés** (5 cartes) :
-  - performance cumulée en `%` pour chacun des trois actifs (`Perf CAC 40`, `Perf LVMH`, `Perf TotalEnergies`) ;
-  - écart de performance en points de `%` par rapport à l'indice (`Écart LVMH vs CAC 40`, `Écart TotalEnergies vs CAC 40`).
-- **Graphique principal** : courbes Plotly comparant les 3 séries en **base 100** sur un même repère (`Date` en abscisse, `Base 100` en ordonnée).
+- **KPI affichés** (5 cartes sur 2 lignes) :
+  - ligne 1 — performance cumulée en `%` pour chacun des trois actifs (`Perf LVMH`, `Perf TotalEnergies`, `Perf CAC 40`) ;
+  - ligne 2 — écart de performance en points de `%` par rapport à l'indice (`Écart LVMH vs CAC 40`, `Écart TotalEnergies vs CAC 40`).
+- **Graphique principal** : courbes Plotly comparant les 3 séries en **base 100** sur un même repère (`Date` en abscisse, `Base 100` en ordonnée) avec une ligne de référence horizontale à `100` et le survol unifié (`hovermode="x unified"`).
 - **Bandeau d'information et gestion d'erreurs** : indique la date de début, la date de fin, le nombre d'observations communes sur la période sélectionnée ainsi que le nombre de dates retirées sur l'année (absentes d'au moins une série). Si Yahoo Finance est indisponible ou qu'aucune date commune n'existe, un message d'erreur explicite est affiché à la place du contenu sans faire planter l'application.
