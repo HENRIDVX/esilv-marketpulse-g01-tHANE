@@ -76,3 +76,22 @@ def test_returns_and_gap():
     assert return_a == pytest.approx(20)
     assert return_idx == pytest.approx(10)
     assert ac.compute_relative_perf(return_a, return_idx) == pytest.approx(10)
+
+
+# full calculation chain on a stock with a missing first day
+# A has no price on 2 january, so the 3 series must all start on 5 january
+# without the alignment, the index would start at 100 instead of 105 and the gap would be +10 points instead of about +15.24 points
+def test_gap_uses_same_start_day():
+    dates = ["2026-01-02", "2026-01-05", "2026-01-06"]
+    idx = make_serie("IDX", dates, [100, 105, 110])
+    a = make_serie("A", ["2026-01-05", "2026-01-06"], [50, 60])
+    b = make_serie("B", dates, [40, 44, 48])
+    aligned, nb_removed = ac.align_series({"IDX": idx, "A": a, "B": b})
+    cut = {t: ac.filter_period(rows, "1A") for t, rows in aligned.items()}
+    return_idx = ac.compute_period_return(cut["IDX"])
+    return_a = ac.compute_period_return(cut["A"])
+    gap_a = ac.compute_relative_perf(return_a, return_idx)
+    assert nb_removed == 1
+    assert cut["IDX"][0]["date"] == "2026-01-05"  # same start day for all
+    assert return_idx == pytest.approx(100 / 21)
+    assert gap_a == pytest.approx(320 / 21)
