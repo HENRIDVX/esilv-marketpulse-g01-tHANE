@@ -6,6 +6,17 @@ MarketPulse v2 : LVMH et TotalEnergies face au CAC 40 sur 1 an (Python, Dash, Gi
 
 Le périmètre du projet est décrit dans [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md).
 
+## Équipe
+
+Groupe g01, équipe HANE. Le détail des rôles et de qui a fait quoi est dans [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md).
+
+| Membre | GitHub | Rôle principal |
+|---|---|---|
+| Henri Davroux | HENRIDVX | référent, analytics, release |
+| Nicolas Piquet | NicolasPiquet | squelette du projet, dashboard |
+| Adli Bouzguenda | adli-bouzguenda | données Yahoo, interaction du dashboard |
+| Elias Bejjani | eliasbejj | tests, CI, README final |
+
 ## Structure du projet
 
 ```text
@@ -62,10 +73,28 @@ L'interface est implémentée dans `src/app/dashboard.py` avec Dash et Plotly :
   - ligne 2 — écart de performance en points de `%` par rapport à l'indice (`Écart LVMH vs CAC 40`, `Écart TotalEnergies vs CAC 40`).
 - **Graphique principal** : courbes Plotly comparant les 3 séries en **base 100** sur un même repère (`Date` en abscisse, `Base 100` en ordonnée) avec une ligne de référence horizontale à `100` et le survol unifié (`hovermode="x unified"`).
 - **Bandeau d'information et gestion d'erreurs** : indique la date de début, la date de fin, le nombre d'observations communes sur la période sélectionnée ainsi que le nombre de dates retirées sur l'année (absentes d'au moins une série). Si Yahoo Finance est indisponible ou qu'aucune date commune n'existe, un message d'erreur explicite est affiché à la place du contenu sans faire planter l'application.
+
 ## CI et release
 
 - **CI** (`.github/workflows/ci.yml`) : à chaque push sur `main` et à chaque pull request, GitHub Actions vérifie le code avec ruff (`ruff check` et `ruff format --check`), puis lance les tests pytest sur Linux en Python 3.12. Avant chaque commit, lancer `ruff format .` puis `ruff check .`.
 - **Release** (`.github/workflows/release.yml`) : à lancer à la main depuis l'onglet **Actions**, puis **Release** et **Run workflow**, sur `main`, en indiquant la version (par exemple `v1.0.0`). Le workflow refuse une version qui n'est pas au format `vX.Y.Z` ou un tag qui existe déjà, relance la CI, puis crée le tag annoté et la page de release. Si la CI est rouge, aucun tag n'est créé.
+
+## Versions
+
+Les versions sont des tags annotés SemVer : v0.1.0, v0.2.0, v0.3.0, puis v1.0.0 pour la version rendue. Le tableau des versions est dans [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md).
+
+Récupérer la version rendue :
+
+```bash
+git clone --branch v1.0.0 https://github.com/HENRIDVX/esilv-marketpulse-g01-tHANE.git
+```
+
+Dans un clone existant :
+
+```bash
+git fetch --tags
+git checkout v1.0.0
+```
 
 ## Sources et limites
 
