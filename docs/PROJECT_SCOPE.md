@@ -1,8 +1,8 @@
 # MarketPulse v2 - Cahier des charges initial
 
-Statut : en attente de validation par l'intervenant
+Statut : version rendue (v1.0.0)
 Date de rédaction : 25/12/2026
-Date de rendu : à compléter
+Date de rendu : 30/12/2026
 
 ## 1. Équipe
 
@@ -150,3 +150,38 @@ Release : tag SemVer annoté (v1.0.0, ...) après merge dans main.
 - pas d'indicateurs en plus dans le périmètre initial (volatilité, drawdown, corrélation, Sharpe)
 - pas d'autres actifs que les trois ci dessus
 - pas de données en temps réel
+
+## 11. Travail réalisé
+
+### Qui a fait quoi
+
+| Issue | Contenu | Auteur | PR | Mergée par |
+|---|---|---|---|---|
+| - | cahier des charges, données Yahoo, analytics, premier dashboard, CI | Henri | commits directs sur main (25/12) | - |
+| #1 | tests de la couche données avec un faux Yahoo | Adli | #2 | Elias |
+| #3 | README (structure, installation, lancement) et script de tests | Nicolas | #4 | Nicolas |
+| #5 | dashboard : KPI sur 2 lignes, libellés des actifs, tests du dashboard | Nicolas | #6 | Nicolas |
+| #7 | présentation PowerPoint dans docs/ | Adli | #8 | Henri |
+| #9 | README : sources et limites | Elias | #10 | Henri |
+| #11 | tests : clôture non ajustée, récupération des 3 séries, alignement des dates | Elias | #12 | Henri |
+| #13 | workflow de release (Elias), tags v0.1.0 à v0.3.0 (Adli) | Elias, Adli | #17 | Henri |
+| #14 | mise à jour du cahier des charges et du README | Adli, Elias | à venir | - |
+| #15 | mise à jour du nombre de tests dans la présentation | Adli | #16 | Henri |
+
+### Versions
+
+| Version | Commit | Date | Contenu |
+|---|---|---|---|
+| v0.1.0 | 951125b | 25/12/2026 | première version : données, analytics, dashboard, CI |
+| v0.2.0 | a88d8e2 | 28/12/2026 | tests de la couche données (PR #2) |
+| v0.3.0 | 2d02ead | 29/12/2026 | README, script de tests, dashboard retravaillé (PR #4 et #6) |
+| v1.0.0 | dernier commit de main | 30/12/2026 | version rendue : README complet, 16 tests, présentation, workflow de release |
+
+### Changements par rapport au plan
+
+- la première version (données, analytics, dashboard, CI) a été poussée directement sur main par Henri le 25/12, avant la mise en place des Issues : le découpage prévu en section 7 n'a donc pas été suivi pour ces parties
+- les Issues réelles ont été créées au fur et à mesure, leur numérotation ne correspond pas au backlog de la section 7
+- Adli a fait les tests de la couche données au lieu de la récupération Yahoo, déjà écrite
+- une présentation PowerPoint a été ajoutée dans docs/
+- la release se fait avec un workflow lancé à la main depuis l'onglet Actions, qui relance la CI avant de créer le tag
+- les tags v0.1.0 à v0.3.0 ont été posés après coup sur les anciennes étapes
