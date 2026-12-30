@@ -61,3 +61,10 @@ L'interface est implémentée dans `src/app/dashboard.py` avec Dash et Plotly :
   - ligne 2 — écart de performance en points de `%` par rapport à l'indice (`Écart LVMH vs CAC 40`, `Écart TotalEnergies vs CAC 40`).
 - **Graphique principal** : courbes Plotly comparant les 3 séries en **base 100** sur un même repère (`Date` en abscisse, `Base 100` en ordonnée) avec une ligne de référence horizontale à `100` et le survol unifié (`hovermode="x unified"`).
 - **Bandeau d'information et gestion d'erreurs** : indique la date de début, la date de fin, le nombre d'observations communes sur la période sélectionnée ainsi que le nombre de dates retirées sur l'année (absentes d'au moins une série). Si Yahoo Finance est indisponible ou qu'aucune date commune n'existe, un message d'erreur explicite est affiché à la place du contenu sans faire planter l'application.
+
+## Sources et limites
+
+- **Cours de clôture non ajusté** : le CAC 40 est un indice de prix, les dividendes n'y sont pas réinvestis. On prend donc aussi le cours non ajusté pour LVMH et TotalEnergies, sinon on ne comparerait pas la même chose.
+- **Effet des dividendes** : avec ce choix, le cours baisse le jour du versement du dividende. C'est surtout visible pour TotalEnergies.
+- **Dates manquantes** : on garde seulement les dates présentes dans les trois séries. Une date manquante est retirée partout, jamais interpolée ni recopiée, pour ne pas inventer de prix. Le dashboard affiche le nombre de dates retirées.
+- **Disponibilité de Yahoo** : il faut une connexion internet pour lancer le dashboard. Si Yahoo ne répond pas ou renvoie une série vide, le dashboard affiche un message d'erreur au lieu de planter.
