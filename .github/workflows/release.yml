@@ -1,0 +1,64 @@
+name: Release
+
+#started by hand from the Actions tab
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to create, for example v1.0.0"
+        required: true
+
+jobs:
+  #job 1 : refuse a bad version before doing anything
+  check-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release only from main
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "The release must be started from main"
+          exit 1
+      - name: Check version format
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid version: $VERSION (expected format: vX.Y.Z)"
+            exit 1
+          fi
+      - name: Check tag does not exist yet
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" > /dev/null; then
+            echo "Tag $VERSION already exists"
+            exit 1
+          fi
+
+  #job 2 : run the full CI again (ruff and pytest), no tag if it is red
+  ci:
+    needs: check-version
+    uses: ./.github/workflows/ci.yml
+
+  #job 3 : create the annotated tag and the release page
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create and push annotated tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$VERSION" -m "Release $VERSION"
+          git push origin "$VERSION"
+      - name: Create release page
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$VERSION" --title "$VERSION" --generate-notes
