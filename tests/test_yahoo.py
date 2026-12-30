@@ -66,3 +66,30 @@ def test_empty_table_raises(monkeypatch):
     monkeypatch.setattr(yahoo.yf, "Ticker", lambda ticker: FakeTicker(table))
     with pytest.raises(ValueError):
         yahoo.fetch_yahoo_rows("^FCHI")
+
+
+# yahoo must be asked for the close not adjusted for dividends
+def test_close_not_adjusted(monkeypatch):
+    calls = []  # auto_adjust value received by the fake history
+
+    class SpyTicker(FakeTicker):
+        def history(self, period, interval, auto_adjust):
+            calls.append(auto_adjust)
+            return self.table
+
+    table = make_table(["2026-01-02"], [100.0])
+    monkeypatch.setattr(yahoo.yf, "Ticker", lambda ticker: SpyTicker(table))
+    yahoo.fetch_yahoo_rows("MC.PA")
+    assert calls == [False]
+
+
+# input : monkeypatch
+# output : nothing
+def test_fetch_all_series_tickers(monkeypatch):
+    def fake_rows(ticker):
+        return [{"date": "2026-01-02", "ticker": ticker, "close": 1.0}]
+
+    monkeypatch.setattr(yahoo, "fetch_yahoo_rows", fake_rows)
+    series = yahoo.fetch_all_series()
+    assert sorted(series) == ["MC.PA", "TTE.PA", "^FCHI"]
+    assert series["^FCHI"][0]["ticker"] == "^FCHI"
