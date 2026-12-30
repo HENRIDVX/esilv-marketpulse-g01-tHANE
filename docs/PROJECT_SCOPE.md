@@ -165,7 +165,8 @@ Release : tag SemVer annoté (v1.0.0, ...) après merge dans main.
 | #9 | README : sources et limites | Elias | #10 | Henri |
 | #11 | tests : clôture non ajustée, récupération des 3 séries, alignement des dates | Elias | #12 | Henri |
 | #13 | workflow de release (Elias), tags v0.1.0 à v0.3.0 (Adli) | Elias, Adli | #17 | Henri |
-| #14 | mise à jour du cahier des charges et du README | Adli, Elias | à venir | - |
+| #14 | mise a jour du cahier des charges et du README | Adli, Elias | #18, #19, #20 | Henri |
+| #21 | roles reels dans le README et tableau a jour | Henri | voir l issue #21 | autre membre |
 | #15 | mise à jour du nombre de tests dans la présentation | Adli | #16 | Henri |
 
 ### Versions

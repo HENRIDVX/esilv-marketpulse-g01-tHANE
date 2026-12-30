@@ -10,12 +10,12 @@ Le périmètre du projet est décrit dans [docs/PROJECT_SCOPE.md](docs/PROJECT_S
 
 Groupe g01, équipe HANE. Le détail des rôles et de qui a fait quoi est dans [docs/PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md).
 
-| Membre | GitHub | Rôle principal |
+| Membre | GitHub | Contributions |
 |---|---|---|
-| Henri Davroux | HENRIDVX | référent, analytics, release |
-| Nicolas Piquet | NicolasPiquet | squelette du projet, dashboard |
-| Adli Bouzguenda | adli-bouzguenda | données Yahoo, interaction du dashboard |
-| Elias Bejjani | eliasbejj | tests, CI, README final |
+| Henri Davroux | HENRIDVX | cahier des charges, donnees Yahoo, analytics, premier dashboard, CI, revues et merges, release |
+| Nicolas Piquet | NicolasPiquet | README, script de tests, refonte du dashboard et tests du dashboard |
+| Adli Bouzguenda | adli-bouzguenda | tests de la couche donnees, presentation, tags v0.x, mise a jour du cahier des charges et du README |
+| Elias Bejjani | eliasbejj | README sources et limites, tests en plus, workflow de release |
 
 ## Structure du projet
 
